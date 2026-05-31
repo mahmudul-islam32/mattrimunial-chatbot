@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "description": "Matrimonial question catalog. Questions with \"chat\": true are asked in the short onboarding chat (~3-5 min). Set \"chat\": true on any biodata entry to add it to the chat flow, then restart the profile service.",
+  "basic_intro": [
+    {
+      "key": "intro_name",
+      "section": "Basic info",
+      "prompt_en": "What should we call you?",
+      "prompt_bn": "আমরা আপনাকে কী নামে ডাকব?",
+      "chat": true
+    },
+    {
+      "key": "intro_age_range",
+      "section": "Basic info",
+      "prompt_en": "What is your age or age range?",
+      "prompt_bn": "আপনার বয়স বা বয়সের পরিসর কত?",
+      "chat": true
+    },
+    {
+      "key": "intro_location",
+      "section": "Basic info",
+      "prompt_en": "Which city or district are you currently living in?",
+      "prompt_bn": "আপনি বর্তমানে কোন শহর বা জেলায় থাকেন?",
+      "chat": true
+    },
+    {
+      "key": "intro_about",
+      "section": "Basic info",
+      "prompt_en": "In a few lines, tell us about yourself — your personality, background, or anything you'd like a potential match to know.",
+      "prompt_bn": "কয়েক লাইনে সংক্ষেপে নিজের সম্পর্কে বলুন — আপনার ব্যক্তিত্ব, পরিচয়, বা যা সম্ভাব্য সঙ্গীর জন্য জানা দরকার।",
+      "chat": true
+    }
+  ],
+  "biodata": [
+    {
+      "key": "biodata_type",
+      "section": "Personal details",
+      "prompt_en": "What is your biodata type? (e.g. Male's / Female's biodata)",
+      "prompt_bn": "আপনার বায়োডাটার ধরন কী? (যেমন: পুরুষের / মহিলার বায়োডাটা)",
+      "chat": true,
+      "type": "gender"
+    },
+    {
+      "key": "marital_status",
+      "section": "Personal details",
+      "prompt_en": "What is your marital status?",
+      "prompt_bn": "আপনার বৈবাহিক অবস্থা কী?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "height",
+      "section": "Personal details",
+      "prompt_en": "What is your height?",
+      "prompt_bn": "আপনার উচ্চতা কত?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "education_summary",
+      "section": "Educational qualifications",
+      "prompt_en": "What is your highest education or qualification?",
+      "prompt_bn": "আপনার সর্বোচ্চ শিক্ষাগত যোগ্যতা কী?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "occupation",
+      "section": "Occupational information",
+      "prompt_en": "What is your occupation?",
+      "prompt_bn": "আপনার পেশা কী?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "father_alive",
+      "section": "Family information",
+      "prompt_en": "Is your father alive?",
+      "prompt_bn": "আপনার পিতা জীবিত?",
+      "chat": true,
+      "type": "yes_no_alive"
+    },
+    {
+      "key": "father_profession",
+      "section": "Family information",
+      "prompt_en": "Description of your father's profession?",
+      "prompt_bn": "পিতার পেশার বিবরণ?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "mother_alive",
+      "section": "Family information",
+      "prompt_en": "Is your mother alive?",
+      "prompt_bn": "আপনার মাতা জীবিত?",
+      "chat": true,
+      "type": "yes_no_alive"
+    },
+    {
+      "key": "mother_profession",
+      "section": "Family information",
+      "prompt_en": "Description of your mother's profession?",
+      "prompt_bn": "মাতার পেশার বিবরণ?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "brothers_count",
+      "section": "Family information",
+      "prompt_en": "How many brothers do you have?",
+      "prompt_bn": "আপনার কত ভাই?",
+      "chat": true,
+      "type": "count"
+    },
+    {
+      "key": "brothers_info",
+      "section": "Family information",
+      "prompt_en": "Brothers' information (age, education, marital status, location, etc.)?",
+      "prompt_bn": "ভাইদের তথ্য (বয়স, শিক্ষা, বৈবাহিক অবস্থা, অবস্থান ইত্যাদি)?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "sisters_count",
+      "section": "Family information",
+      "prompt_en": "How many sisters do you have?",
+      "prompt_bn": "আপনার কত বোন?",
+      "chat": true,
+      "type": "count"
+    },
+    {
+      "key": "sisters_info",
+      "section": "Family information",
+      "prompt_en": "Sisters' information?",
+      "prompt_bn": "বোনদের তথ্য?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "family_financial_status",
+      "section": "Family information",
+      "prompt_en": "What is your family's financial status?",
+      "prompt_bn": "পারিবারিক আর্থিক অবস্থা কী?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "religion",
+      "section": "Personal information",
+      "prompt_en": "What is your religion?",
+      "prompt_bn": "আপনার ধর্ম কী?",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "pray_five_times",
+      "section": "Personal information",
+      "prompt_en": "Do you pray five times a day? Since when?",
+      "prompt_bn": "দিনে পাঁচ ওয়াক্ত নামাজ পড়েন? কবে থেকে?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "fiqh",
+      "section": "Personal information",
+      "prompt_en": "Which Fiqh do you follow?",
+      "prompt_bn": "কোন ফিকহ অনুসরণ করেন?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_preferences",
+      "section": "Expected life partner",
+      "prompt_en": "Briefly describe your preferred life partner (age range, district, education, and key qualities).",
+      "prompt_bn": "পছন্দের জীবনসঙ্গী সংক্ষেপে বর্ণনা করুন (বয়স, জেলা, শিক্ষা ও গুণাবলী)।",
+      "chat": true,
+      "type": "text"
+    },
+    {
+      "key": "guardians_agree",
+      "section": "Marriage related",
+      "prompt_en": "Do your guardians agree to your marriage?",
+      "prompt_bn": "অভিভাবকরা আপনার বিবাহে সম্মত?",
+      "chat": true,
+      "type": "yes_no"
+    },
+    {
+      "key": "testify_truth",
+      "section": "Pledge",
+      "prompt_en": "By Allah, do you testify that all the information given is true?",
+      "prompt_bn": "আল্লাহর কসম, দেওয়া সব তথ্য সত্য?",
+      "chat": true,
+      "type": "yes_no"
+    },
+    {
+      "key": "birth_year",
+      "section": "Personal details",
+      "prompt_en": "What is your birth year (month and year)?",
+      "prompt_bn": "আপনার জন্ম সাল (মাস ও বছর)?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "complexion",
+      "section": "Personal details",
+      "prompt_en": "What is your complexion?",
+      "prompt_bn": "আপনার গায়ের রং কী?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "weight",
+      "section": "Personal details",
+      "prompt_en": "What is your weight?",
+      "prompt_bn": "আপনার ওজন কত?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "blood_group",
+      "section": "Personal details",
+      "prompt_en": "What is your blood group?",
+      "prompt_bn": "আপনার রক্তের গ্রুপ কী?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "nationality",
+      "section": "Personal details",
+      "prompt_en": "What is your nationality?",
+      "prompt_bn": "আপনার জাতীয়তা কী?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "permanent_address",
+      "section": "Address",
+      "prompt_en": "What is your permanent address?",
+      "prompt_bn": "আপনার স্থায়ী ঠিকানা কী?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "present_address",
+      "section": "Address",
+      "prompt_en": "What is your present address?",
+      "prompt_bn": "আপনার বর্তমান ঠিকানা কী?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "grew_up_where",
+      "section": "Address",
+      "prompt_en": "Where did you grow up?",
+      "prompt_bn": "আপনি কোথায় বড় হয়েছেন?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "education_method",
+      "section": "Educational qualifications",
+      "prompt_en": "What is your education method? (e.g. General / Madrasa)",
+      "prompt_bn": "আপনার শিক্ষা পদ্ধতি কী? (যেমন: সাধারণ / মাদ্রাসা)",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "ssc_year",
+      "section": "Educational qualifications",
+      "prompt_en": "SSC / Dakhil / equivalent — passing year?",
+      "prompt_bn": "এসএসসি / দাখিল / সমমান — পাসের বছর?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "ssc_group",
+      "section": "Educational qualifications",
+      "prompt_en": "SSC / Dakhil — group?",
+      "prompt_bn": "এসএসসি / দাখিল — গ্রুপ?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "ssc_result",
+      "section": "Educational qualifications",
+      "prompt_en": "SSC / Dakhil — result?",
+      "prompt_bn": "এসএসসি / দাখিল — ফলাফল?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "hsc_year",
+      "section": "Educational qualifications",
+      "prompt_en": "HSC / Alim / equivalent — passing year?",
+      "prompt_bn": "এইচএসসি / আলিম / সমমান — পাসের বছর?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "hsc_group",
+      "section": "Educational qualifications",
+      "prompt_en": "HSC / Alim — group?",
+      "prompt_bn": "এইচএসসি / আলিম — গ্রুপ?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "hsc_result",
+      "section": "Educational qualifications",
+      "prompt_en": "HSC / Alim — result?",
+      "prompt_bn": "এইচএসসি / আলিম — ফলাফল?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "graduation_subject",
+      "section": "Educational qualifications",
+      "prompt_en": "Graduation — subject of study?",
+      "prompt_bn": "স্নাতক — কোন বিষয়ে?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "institution_name",
+      "section": "Educational qualifications",
+      "prompt_en": "Name of educational institution?",
+      "prompt_bn": "শিক্ষা প্রতিষ্ঠানের নাম?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "current_study_year",
+      "section": "Educational qualifications",
+      "prompt_en": "Which year are you currently studying (if applicable)?",
+      "prompt_bn": "বর্তমানে কোন বছরে পড়ছেন (প্রযোজ্য হলে)?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "uncles_profession",
+      "section": "Family information",
+      "prompt_en": "Profession of uncles (paternal and maternal)?",
+      "prompt_bn": "চাচা-মামাদের পেশা?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "family_assets",
+      "section": "Family information",
+      "prompt_en": "Details of family land, business, or other assets?",
+      "prompt_bn": "পারিবারিক জমি, ব্যবসা বা অন্যান্য সম্পদ?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "family_religious_condition",
+      "section": "Family information",
+      "prompt_en": "How is your family's religious condition?",
+      "prompt_bn": "পারিবারিক ধর্মীয় অবস্থা কেমন?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "clothes_outside",
+      "section": "Personal information",
+      "prompt_en": "What kind of clothes do you usually wear outside the house?",
+      "prompt_bn": "বাড়ির বাইরে সাধারণত কী ধরনের পোশাক পরেন?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "niqab_since",
+      "section": "Personal information",
+      "prompt_en": "Since when have you been wearing a veil with a niqab?",
+      "prompt_bn": "কবে থেকে নিকাব সহ পর্দা করছেন?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "qaza_per_week",
+      "section": "Personal information",
+      "prompt_en": "Usually, how many times (waqt) per week are your prayers missed (Qaza)?",
+      "prompt_bn": "সাধারণত সপ্তাহে কত ওয়াক্ত কাজা হয়?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "mahram_compliance",
+      "section": "Personal information",
+      "prompt_en": "Do you comply with mahram / non-mahram rules?",
+      "prompt_bn": "মাহরাম / নন-মাহরাম নিয়ম মেনে চলেন?",
+      "chat": false,
+      "type": "yes_no"
+    },
+    {
+      "key": "quran_recitation",
+      "section": "Personal information",
+      "prompt_en": "Are you able to recite the Quran correctly?",
+      "prompt_bn": "সঠিকভাবে কুরআন তিলাওয়াত করতে পারেন?",
+      "chat": false,
+      "type": "yes_no"
+    },
+    {
+      "key": "media_entertainment",
+      "section": "Personal information",
+      "prompt_en": "Do you watch or listen to dramas, movies, serials, or songs?",
+      "prompt_bn": "নাটক, সিনেমা, সিরিয়াল বা গান দেখেন/শুনেন?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "mental_physical_diseases",
+      "section": "Personal information",
+      "prompt_en": "Do you have any mental or physical diseases?",
+      "prompt_bn": "কোনো মানসিক বা শারীরিক রোগ আছে?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "deen_work",
+      "section": "Personal information",
+      "prompt_en": "Are you involved in any special work of deen?",
+      "prompt_bn": "দীনের কোনো বিশেষ কাজে জড়িত?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "mazar_beliefs",
+      "section": "Personal information",
+      "prompt_en": "What are your ideas or beliefs about the shrine (Mazar)?",
+      "prompt_bn": "মাজার সম্পর্কে আপনার ধারণা বা বিশ্বাস?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "islamic_books",
+      "section": "Personal information",
+      "prompt_en": "Write the names of at least 3 Islamic books you have read.",
+      "prompt_bn": "পড়া অন্তত ৩টি ইসলামী বইয়ের নাম লিখুন।",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "islamic_scholars",
+      "section": "Personal information",
+      "prompt_en": "Write the names of at least 3 Islamic scholars of your choice.",
+      "prompt_bn": "পছন্দের অন্তত ৩ জন আলেমের নাম লিখুন।",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "hobbies_likes_dreams",
+      "section": "Personal information",
+      "prompt_en": "Write about your hobbies, likes and dislikes, tastes, dreams, and so on.",
+      "prompt_bn": "শখ, পছন্দ-অপছন্দ, স্বপ্ন ইত্যাদি লিখুন।",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "profession_description",
+      "section": "Occupational information",
+      "prompt_en": "Description of your profession?",
+      "prompt_bn": "পেশার বিবরণ?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "monthly_income",
+      "section": "Occupational information",
+      "prompt_en": "What is your monthly income?",
+      "prompt_bn": "মাসিক আয় কত?",
+      "chat": false,
+      "type": "optional"
+    },
+    {
+      "key": "job_after_marriage",
+      "section": "Personal preferences",
+      "prompt_en": "Are you willing to do any job after marriage?",
+      "prompt_bn": "বিবাহের পর চাকরি করতে ইচ্ছুক?",
+      "chat": false,
+      "type": "yes_no"
+    },
+    {
+      "key": "study_after_marriage",
+      "section": "Personal preferences",
+      "prompt_en": "Would you like to continue your studies after marriage?",
+      "prompt_bn": "বিবাহের পর পড়াশোনা চালিয়ে যেতে চান?",
+      "chat": false,
+      "type": "yes_no"
+    },
+    {
+      "key": "marriage_thoughts",
+      "section": "Personal preferences",
+      "prompt_en": "Why are you getting married? What are your thoughts on marriage?",
+      "prompt_bn": "কেন বিবাহ করছেন? বিবাহ নিয়ে আপনার চিন্তা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_age",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred age range for your life partner?",
+      "prompt_bn": "জীবনসঙ্গীর পছন্দের বয়স?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_complexion",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred complexion?",
+      "prompt_bn": "পছন্দের গায়ের রং?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_height",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred height?",
+      "prompt_bn": "পছন্দের উচ্চতা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_education",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred educational qualification?",
+      "prompt_bn": "পছন্দের শিক্ষাগত যোগ্যতা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_district",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred district(s)?",
+      "prompt_bn": "পছন্দের জেলা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_marital_status",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred marital status?",
+      "prompt_bn": "পছন্দের বৈবাহিক অবস্থা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_profession",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred profession?",
+      "prompt_bn": "পছন্দের পেশা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_financial_condition",
+      "section": "Expected life partner",
+      "prompt_en": "Preferred financial condition?",
+      "prompt_bn": "পছন্দের আর্থিক অবস্থা?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "partner_qualities",
+      "section": "Expected life partner",
+      "prompt_en": "Expected qualities or attributes of your life partner?",
+      "prompt_bn": "জীবনসঙ্গীতে প্রত্যাশিত গুণ?",
+      "chat": false,
+      "type": "text"
+    },
+    {
+      "key": "parents_know_submission",
+      "section": "Pledge",
+      "prompt_en": "Do your parents know that you are submitting biodata on this platform?",
+      "prompt_bn": "অভিভাবকরা কি জানেন আপনি এখানে বায়োডাটা জমা দিচ্ছেন?",
+      "chat": false,
+      "type": "yes_no"
+    },
+    {
+      "key": "agree_false_info_consequence",
+      "section": "Pledge",
+      "prompt_en": "If you provide any false information, the platform will not take responsibility for conventional law and the hereafter — do you agree?",
+      "prompt_bn": "মিথ্যা তথ্য দিলে প্ল্যাটফর্ম দুনিয়া ও আখিরাতে দায়ী নয় — আপনি কি সম্মত?",
+      "chat": false,
+      "type": "yes_no"
+    }
+  ]
+}

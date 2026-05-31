@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-matri}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-matri_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-matrimonial}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      # Host 5433 avoids conflict with a local PostgreSQL on 5432. Inside the stack, services still use postgres:5432.
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-matri} -d ${POSTGRES_DB:-matrimonial}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  chroma:
+    image: chromadb/chroma:0.5.23
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - chroma_data:/chroma/chroma
+    ports:
+      # Host port configurable; container still listens on 8000. RAG uses chroma:8000 inside the network.
+      - "${CHROMA_HOST_PORT:-8005}:8000"
+
+  auth-service:
+    build: ./services/auth
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-matri}:${POSTGRES_PASSWORD:-matri_secret}@postgres:5432/${POSTGRES_DB:-matrimonial}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-long-random-string}
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: "10080"
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      PROFILE_SERVICE_URL: http://profile-service:8002
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+
+  profile-service:
+    build: ./services/profile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-matri}:${POSTGRES_PASSWORD:-matri_secret}@postgres:5432/${POSTGRES_DB:-matrimonial}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-long-random-string}
+      JWT_ALGORITHM: HS256
+      BIODATA_DIR: /data/biodata
+      RAG_SERVICE_URL: http://rag-service:8003
+    volumes:
+      - biodata_files:/data/biodata
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rag-service:
+        condition: service_started
+    ports:
+      - "8002:8002"
+
+  rag-service:
+    build: ./services/rag
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      COLLECTION_NAME: matrimonial_bios
+    depends_on:
+      - chroma
+    ports:
+      - "8003:8003"
+
+  matching-service:
+    build: ./services/matching
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-use-long-random-string}
+      JWT_ALGORITHM: HS256
+      AUTH_SERVICE_URL: http://auth-service:8001
+      PROFILE_SERVICE_URL: http://profile-service:8002
+      RAG_SERVICE_URL: http://rag-service:8003
+    depends_on:
+      - profile-service
+      - rag-service
+    ports:
+      - "8004:8004"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_AUTH_URL: http://localhost:8001
+        NEXT_PUBLIC_PROFILE_URL: http://localhost:8002
+        NEXT_PUBLIC_MATCHING_URL: http://localhost:8004
+    environment:
+      NEXT_PUBLIC_AUTH_URL: http://localhost:8001
+      NEXT_PUBLIC_PROFILE_URL: http://localhost:8002
+      NEXT_PUBLIC_MATCHING_URL: http://localhost:8004
+    depends_on:
+      - auth-service
+      - profile-service
+      - matching-service
+    ports:
+      - "3000:3000"
+
+volumes:
+  pg_data:
+  chroma_data:
+  biodata_files:
